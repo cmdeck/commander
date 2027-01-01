@@ -422,7 +422,7 @@ const CommanderDirEntry* CommanderWorkbench::SelectedEntry(keel::usize paneIdx) 
 }
 
 bool CommanderWorkbench::IsInspectableFile(keel::StringRef path) const noexcept {
-    return guikit::inspector::FileInspectSource::CanInspectFile(path);
+    return guikit::inspector::FileInspectSource::IsRichInspectableFile(path);
 }
 
 void CommanderWorkbench::RebuildPaneView(keel::usize paneIdx, keel::StringRef selectEntry) {
@@ -665,7 +665,7 @@ void CommanderWorkbench::TriggerView(const CommanderHostHooks& hooks) {
         return;
     }
     const keel::String full = m_vfs->JoinPath(m_panes[m_activePane].path.as_ref(), entry->name.as_ref());
-    if (IsInspectableFile(full.as_ref())) {
+    if (IsInspectableFile(full.as_ref()) || !m_vfs->NeedsVirtualInspectReader()) {
         OpenInspector(full.as_ref());
         return;
     }
